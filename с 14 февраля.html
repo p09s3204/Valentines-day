@@ -39,31 +39,29 @@ body {
 }
 
 section {
-    padding: 50px 20px;
+    padding: 80px 20px;
 }
 
 h1 {
     font-family: 'Playfair Display', serif;
     font-size: 3em;
     margin-bottom: 20px;
-    animation: fadeUp 1.5s ease forwards;
 }
 
 .subtitle {
-    font-size: 1.3em;
+    font-size: 1.2em;
     max-width: 600px;
     margin: 0 auto;
     opacity: 0.9;
-    animation: fadeUp 2s ease forwards;
 }
 
-/* Цветочный блок */
+/* Цветок */
 
 .flower-container {
     position: relative;
     width: 350px;
     height: 350px;
-    margin: 60px auto 20px auto;
+    margin: 60px auto 30px auto;
 }
 
 .center-text {
@@ -72,48 +70,46 @@ h1 {
     left: 50%;
     transform: translate(-50%, -50%);
     font-family: 'Playfair Display', serif;
-    font-size: 1.5em;
+    font-size: 1.4em;
     color: var(--accent);
     text-align: center;
+    width: 70%;
 }
 
 .petal {
     position: absolute;
-    width: 120px;
-    height: 50px;
-    background: rgba(255,255,255,0.65);
-    backdrop-filter: blur(10px);
-    border-radius: 50px 50px 50px 50px;
+    width: 130px;
+    height: 55px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
     box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    font-size: 0.9em;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    opacity: 0;
+    font-size: 0.85em;
+    padding: 5px 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
 }
 
 .petal:hover {
     transform: scale(1.08);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
 }
 
-.petal.visible {
-    opacity: 1;
-}
-
-.petal1 { top: 0; left: 50%; transform: translate(-50%, -50%) rotate(0deg);}
-.petal2 { top: 25%; right: 0; transform: translate(50%, -50%) rotate(72deg);}
-.petal3 { bottom: 25%; right: 0; transform: translate(50%, 50%) rotate(144deg);}
-.petal4 { bottom: 0; left: 50%; transform: translate(-50%, 50%) rotate(216deg);}
-.petal5 { bottom: 25%; left: 0; transform: translate(-50%, 50%) rotate(288deg);}
-.petal6 { top: 25%; left: 0; transform: translate(-50%, -50%) rotate(360deg);}
+/* Расположение лепестков */
+.p1 { top: 0; left: 50%; transform: translate(-50%, -50%);}
+.p2 { top: 25%; right: 0; transform: translate(50%, -50%);}
+.p3 { bottom: 25%; right: 0; transform: translate(50%, 50%);}
+.p4 { bottom: 0; left: 50%; transform: translate(-50%, 50%);}
+.p5 { bottom: 25%; left: 0; transform: translate(-50%, 50%);}
+.p6 { top: 25%; left: 0; transform: translate(-50%, -50%);}
 
 /* Кнопка */
 button {
     margin-top: 40px;
-    padding: 16px 42px;
-    font-size: 18px;
+    padding: 14px 38px;
+    font-size: 16px;
     border: none;
     border-radius: 30px;
     background: var(--accent);
@@ -124,27 +120,19 @@ button {
 }
 
 button:hover {
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
-/* Финальное сообщение */
 .final-message {
     display: none;
-    font-size: 1.6em;
-    margin-top: 30px;
-    animation: fadeUp 1.2s ease forwards;
-}
-
-/* Анимации */
-@keyframes fadeUp {
-    from {opacity: 0; transform: translateY(25px);}
-    to {opacity: 1; transform: translateY(0);}
+    font-size: 1.4em;
+    margin-top: 25px;
 }
 
 /* Фоновые сердечки */
 .heart {
     position: fixed;
-    font-size: 18px;
+    font-size: 16px;
     animation: float 7s linear infinite;
     opacity: 0.5;
     pointer-events: none;
@@ -154,6 +142,39 @@ button:hover {
     from {transform: translateY(100vh); opacity: 0;}
     20% {opacity: 0.6;}
     to {transform: translateY(-10vh); opacity: 0;}
+}
+
+/* 📱 АДАПТИВ ДЛЯ ТЕЛЕФОНА */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 2.2em;
+    }
+
+    .subtitle {
+        font-size: 1em;
+        padding: 0 10px;
+    }
+
+    .flower-container {
+        width: 280px;
+        height: 280px;
+    }
+
+    .petal {
+        width: 110px;
+        height: 50px;
+        font-size: 0.75em;
+    }
+
+    .center-text {
+        font-size: 1.1em;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 12px 28px;
+    }
 }
 </style>
 </head>
@@ -168,15 +189,19 @@ button:hover {
     </div>
 </section>
 
-    <div class="flower-container">
-        <div class="center-text">Почему я тебя люблю 💖</div>
+<section>
 
-        <div class="petal petal1">Твоя искренняя улыбка</div>
-        <div class="petal petal2">Твоя нежность</div>
-	<div class="petal petal3">Твоя поддержка</div>
-        <div class="petal petal4">Твой смех</div>
-        <div class="petal petal5">Ощущение счастья рядом с тобой</div>
-        <div class="petal petal6">Твоя забота</div>
+    <div class="flower-container">
+        <div class="center-text">
+            Почему я тебя люблю ❤️
+        </div>
+
+        <div class="petal p1">Твоя искренняя улыбка</div>
+        <div class="petal p2">Твоя нежность</div>
+<div class="petal p3">Твоя поддержка</div>
+        <div class="petal p4">Твой смех</div>
+        <div class="petal p5">Ощущение счастья рядом</div>
+        <div class="petal p6">Твоя забота</div>
     </div>
 
     <button onclick="surprise()">Нажми сюда ❤️</button>
@@ -184,29 +209,20 @@ button:hover {
     <div class="final-message" id="finalMessage">
         Я люблю тебя больше, чем могут передать слова 💞
     </div>
+
 </section>
 
 <script>
-// Плавное появление лепестков
-const petals = document.querySelectorAll(".petal");
-window.addEventListener("load", () => {
-    petals.forEach((petal, i) => {
-        setTimeout(() => petal.classList.add("visible"), i*300);
-    });
-});
-
-// Фоновые сердечки
 setInterval(() => {
     let heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "💗";
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 18 + 12) + "px";
+    heart.style.fontSize = (Math.random() * 18 + 10) + "px";
     document.body.appendChild(heart);
     setTimeout(() => heart.remove(), 7000);
-}, 900);
+}, 1000);
 
-// Финальный момент
 function surprise() {
     document.getElementById("finalMessage").style.display = "block";
 }
