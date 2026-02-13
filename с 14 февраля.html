@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С 14 февраля ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg1: #fff1f3;
+    --bg2: #f8d7da;
+    --bg3: #f3c1c6;
+    --text: #6b2e3d;
+    --accent: #e75480;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    background-size: 200% 200%;
+    animation: gradientMove 12s ease infinite, pageFade 1.5s ease forwards;
+    color: var(--text);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+@keyframes pageFade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+section {
+    padding: 50px 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    margin-bottom: 20px;
+    animation: fadeUp 1.5s ease forwards;
+}
+
+.subtitle {
+    font-size: 1.3em;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+    animation: fadeUp 2s ease forwards;
+}
+
+/* Цветочный блок */
+
+.flower-container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 60px auto 20px auto;
+}
+
+.center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5em;
+    color: var(--accent);
+    text-align: center;
+}
+
+.petal {
+    position: absolute;
+    width: 120px;
+    height: 50px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 50px 50px 50px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    font-size: 0.9em;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0;
+}
+
+.petal:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.petal.visible {
+    opacity: 1;
+}
+
+.petal1 { top: 0; left: 50%; transform: translate(-50%, -50%) rotate(0deg);}
+.petal2 { top: 25%; right: 0; transform: translate(50%, -50%) rotate(72deg);}
+.petal3 { bottom: 25%; right: 0; transform: translate(50%, 50%) rotate(144deg);}
+.petal4 { bottom: 0; left: 50%; transform: translate(-50%, 50%) rotate(216deg);}
+.petal5 { bottom: 25%; left: 0; transform: translate(-50%, 50%) rotate(288deg);}
+.petal6 { top: 25%; left: 0; transform: translate(-50%, -50%) rotate(360deg);}
+
+/* Кнопка */
+button {
+    margin-top: 40px;
+    padding: 16px 42px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(231,84,128,0.3);
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+/* Финальное сообщение */
+.final-message {
+    display: none;
+    font-size: 1.6em;
+    margin-top: 30px;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* Анимации */
+@keyframes fadeUp {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Фоновые сердечки */
+.heart {
+    position: fixed;
+    font-size: 18px;
+    animation: float 7s linear infinite;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh); opacity: 0;}
+    20% {opacity: 0.6;}
+    to {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<section>
+    <h1>С 14 февраля, моя любовь 💗</h1>
+    <div class="subtitle">
+        Ты делаешь мой мир теплее, светлее и счастливее.
+        Спасибо тебе за то, что ты есть.
+    </div>
+</section>
+
+    <div class="flower-container">
+        <div class="center-text">Почему я тебя люблю 💖</div>
+
+        <div class="petal petal1">Твоя искренняя улыбка</div>
+        <div class="petal petal2">Твоя нежность</div>
+	<div class="petal petal3">Твоя поддержка</div>
+        <div class="petal petal4">Твой смех</div>
+        <div class="petal petal5">Ощущение счастья рядом с тобой</div>
+        <div class="petal petal6">Твоя забота</div>
+    </div>
+
+    <button onclick="surprise()">Нажми сюда ❤️</button>
+
+    <div class="final-message" id="finalMessage">
+        Я люблю тебя больше, чем могут передать слова 💞
+    </div>
+</section>
+
+<script>
+// Плавное появление лепестков
+const petals = document.querySelectorAll(".petal");
+window.addEventListener("load", () => {
+    petals.forEach((petal, i) => {
+        setTimeout(() => petal.classList.add("visible"), i*300);
+    });
+});
+
+// Фоновые сердечки
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 18 + 12) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 900);
+
+// Финальный момент
+function surprise() {
+    document.getElementById("finalMessage").style.display = "block";
+}
+</script>
+
+</body>
+</html>
